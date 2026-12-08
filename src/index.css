@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface-bg: 248 250 252;
+    --surface-card: 255 255 255;
+    --brand-primary: 79 70 229;
+    --brand-accent: 16 185 129;
+  }
+
+  .dark {
+    --surface-bg: 2 6 23;
+    --surface-card: 15 23 42;
+    --brand-primary: 99 102 241;
+    --brand-accent: 16 185 129;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200;
+  }
+
+  /* Accessible focus ring across all interactive elements */
+  :focus-visible {
+    @apply outline-none ring-2 ring-indigo-500 ring-offset-2 ring-offset-white dark:ring-offset-slate-950;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md dark:bg-slate-900/80;
+  }
+}
+
+/* Subtle custom scrollbars for enterprise tables and feeds */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300 dark:bg-slate-700;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-slate-600;
+}
